@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>LolaMed AI — Démo éducative</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo">LM</div>
+      <div class="brand-text">
+        <h1>LolaMed AI</h1>
+        <p class="tag">Prototype éducatif · Hugging Face API</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#demo">Démo</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="#about">À propos</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h2>Analyse éducative d'images médicales</h2>
+      <p>Upload une image (JPG/PNG). L'IA renvoie un score indicatif, des étiquettes et un résumé. Pose ensuite des questions — usage éducatif uniquement.</p>
+      <a class="cta" href="#demo">Essayer maintenant</a>
+    </div>
+  </div>
+</section>
+
+<main class="container main-grid" id="demo">
+  <section class="card demo-card">
+    <h3>Démo en direct</h3>
+    <div class="demo-grid">
+      <div class="left">
+        <div id="drop" class="dropzone">
+          <input id="file" type="file" accept=".png,.jpg,.jpeg" class="file-input"/>
+          <div class="drop-inner">
+            <p>Glisse/dépose ou clique pour choisir une image</p>
+            <p class="muted small">PNG · JPG · JPEG</p>
+          </div>
+        </div>
+        <div class="preview-box"><img id="preview" alt="preview"/><div id="placeholder" class="placeholder">Aucune image</div></div>
+        <div class="controls">
+          <button id="analyze" class="btn primary">Analyser</button>
+          <button id="clear" class="btn ghost">Effacer</button>
+        </div>
+        <div class="result-card">
+          <div class="result-top">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 36 36" class="gauge">
+                <path class="bg" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/>
+                <path id="gauge-path" class="meter" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32" stroke-dasharray="0 100"/>
+              </svg>
+              <div id="gauge-text" class="gauge-text">—</div>
+            </div>
+            <div class="result-meta">
+              <div id="risk" class="risk">Aucune analyse</div>
+              <div id="meta" class="muted small">Score visible après analyse</div>
+            </div>
+          </div>
+          <div class="heatmap-area">
+            <h4>Résumé éducatif</h4>
+            <div id="summary" class="summary"></div>
+            <ul id="findings"></ul>
+            <div class="warnings" id="warnings"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="chat card inner">
+          <h4>Chat IA (éducatif)</h4>
+          <div id="chatlog" class="chatlog"></div>
+          <div class="chat-input">
+            <input id="msg" placeholder="Pose une question (ex: 'que veut dire ce score ?')"/>
+            <button id="send" class="btn primary">Envoyer</button>
+          </div>
+          <p class="muted tiny">Le chat ne donne pas d'avis médical. Il explique l'analyse à but éducatif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="card">
+    <h3>Comment ça marche</h3>
+    <ol>
+      <li>Upload image → API Hugging Face (vision).</li>
+      <li>Score indicatif + top étiquettes (non médical).</li>
+      <li>Chat IA → réponses éducatives.</li>
+    </ol>
+  </section>
+
+  <section id="about" class="card">
+    <h3>À propos</h3>
+    <p>Projet éducatif — non destiné au diagnostic. Pas de stockage d’images côté serveur (traitement en mémoire).</p>
+    <p>Contact : <a href="mailto:contact@example.com">contact@example.com</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> LolaMed AI — Démo</div>
+    <div class="muted small">Outil éducatif — ne remplace pas un avis médical.</div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
